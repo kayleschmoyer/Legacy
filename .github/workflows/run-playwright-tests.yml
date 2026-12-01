@@ -1235,7 +1235,7 @@ jobs:
       - name: "Configure AWS Credentials (E2E ledger)"
         if: ${{ !cancelled() && steps.build-ledger.outcome == 'success' }}
         continue-on-error: true
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6
         with:
           role-to-assume: "arn:aws:iam::176661590736:role/legacy-sports-dev-ci-artifacts"
           aws-region: us-east-1
@@ -1265,7 +1265,7 @@ jobs:
         id: weights-aws
         if: ${{ !cancelled() && steps.merge.outputs.has-report == 'true' && (github.event_name == 'workflow_run' || inputs['test-suite'] == 'all') }}
         continue-on-error: true
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6
         with:
           role-to-assume: "arn:aws:iam::176661590736:role/legacy-sports-dev-ci-artifacts"
           aws-region: us-east-1
@@ -1298,7 +1298,7 @@ jobs:
       - name: "Generate App Token"
         id: app-token
         if: steps.merge.outputs.has-report == 'true'
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           client-id: ${{ secrets.PREVIEW_APP_ID }}
           private-key: ${{ secrets.PREVIEW_APP_PRIVATE_KEY }}
@@ -1464,7 +1464,7 @@ jobs:
           node-version: 22
 
       - name: "Download Flaky Tests Artifact"
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: nightly-flaky-tests
           path: flaky-tests
@@ -1569,7 +1569,7 @@ jobs:
           path: all-coverage-fragments
 
       - name: "Configure AWS Credentials"
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6
         with:
           role-to-assume: arn:aws:iam::176661590736:role/legacy-sports-dev-ci-artifacts
           aws-region: us-east-1
@@ -1788,7 +1788,7 @@ jobs:
           node-version: 22
 
       - name: "Download Coverage Audit Findings"
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: coverage-audit-findings
           path: audit-findings
@@ -1798,7 +1798,7 @@ jobs:
       # bot workflows.
       - name: "Generate bot app token"
         id: bot-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           client-id: ${{ vars.REVIEWER_BOT_APP_ID || '3142924' }}
           private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
@@ -1896,7 +1896,7 @@ jobs:
       - name: "Download Nightly Ledger Artifact"
         if: github.event_name == 'workflow_run'
         continue-on-error: true
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: nightly-e2e-ledger
           path: nightly-ledger
@@ -1905,7 +1905,7 @@ jobs:
         id: aws
         if: github.event_name == 'workflow_run'
         continue-on-error: true
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6
         with:
           role-to-assume: "arn:aws:iam::176661590736:role/legacy-sports-dev-ci-artifacts"
           aws-region: us-east-1

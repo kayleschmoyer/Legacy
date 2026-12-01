@@ -1314,7 +1314,7 @@ jobs:
       - name: "Configure AWS Credentials (E2E ledger)"
         if: ${{ !cancelled() && steps.build-ledger.outcome == 'success' }}
         continue-on-error: true
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6
         with:
           role-to-assume: "arn:aws:iam::176661590736:role/legacy-sports-dev-ci-artifacts"
           aws-region: us-east-1
@@ -1335,7 +1335,7 @@ jobs:
       - name: "Generate App Token"
         id: app-token
         if: steps.check-reports.outputs.has-reports == 'true'
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           client-id: ${{ secrets.PREVIEW_APP_ID }}
           private-key: ${{ secrets.PREVIEW_APP_PRIVATE_KEY }}
@@ -1476,7 +1476,7 @@ jobs:
       - name: "Generate App Token"
         id: app-token
         continue-on-error: true
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           client-id: 3158619
           private-key: ${{ secrets.AGENT_AUTHOR_APP_PRIVATE_KEY }}
@@ -1514,7 +1514,7 @@ jobs:
       - name: "Generate CI App Token"
         id: ci-app-token
         continue-on-error: true
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           client-id: ${{ secrets.RUNNER_GITHUB_APP_ID }}
           private-key: ${{ steps.ci-app-key.outputs.private-key }}
